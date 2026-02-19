@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 
 
-const API = "https://tcet-smart-onboarding-backend-production.up.railway.app/api";
-
+const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000"
 const apiFetch = async (endpoint, method = "GET", body = null) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(`${API}${endpoint}`, {
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
     method,
     headers: {
       "Content-Type": "application/json",
